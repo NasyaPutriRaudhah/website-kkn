@@ -80,17 +80,31 @@ const navigationItems: MenuItem[] = [
 
 function NavigationMenu({ items }: { items: MenuItem[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const menuRef = React.useRef<HTMLUListElement>(null);
+
+  // Tutup dropdown kalau klik di luar navbar
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setActiveIndex(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleToggle = (index: number) => {
+    setActiveIndex(activeIndex === index ? null : index);
+  };
 
   return (
-    <ul className="flex flex-wrap justify-center gap-6 sm:gap-10 text-base sm:text-lg md:text-xl font-semibold leading-relaxed text-white relative">
+    <ul
+      ref={menuRef}
+      className="flex flex-wrap justify-center gap-6 sm:gap-10 text-base sm:text-lg md:text-xl font-semibold leading-relaxed text-white relative"
+    >
       {items.map((item, index) => (
-        <li
-          key={index}
-          className="relative group"
-          onMouseEnter={() => setActiveIndex(index)}
-          onMouseLeave={() => setActiveIndex(null)}
-        >
-          {item.path ? (
+        <li key={index} className="relative">
+          {item.path && !item.submenu ? (
             <Link
               href={item.path}
               className="cursor-pointer hover:underline whitespace-nowrap"
@@ -98,16 +112,33 @@ function NavigationMenu({ items }: { items: MenuItem[] }) {
               {item.label}
             </Link>
           ) : (
-            <span className="cursor-pointer hover:underline whitespace-nowrap">
+            <button
+              onClick={() => handleToggle(index)}
+              className="cursor-pointer hover:underline whitespace-nowrap flex items-center gap-1 bg-transparent border-none text-white font-semibold text-base sm:text-lg md:text-xl"
+            >
               {item.label}
-            </span>
+              {item.submenu && (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={`w-4 h-4 transition-transform duration-200 ${activeIndex === index ? "rotate-180" : ""}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={2.5}
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              )}
+            </button>
           )}
 
           {item.submenu && activeIndex === index && (
             <ul className="absolute right-0 top-full mt-2 bg-white text-black rounded-md shadow-lg p-2 z-50 w-max min-w-[12rem]">
               {item.submenu.map((sub, i) => (
                 <li key={i} className="px-4 py-2 hover:bg-gray-100 rounded">
-                  <Link href={sub.path}>{sub.label}</Link>
+                  <Link href={sub.path} onClick={() => setActiveIndex(null)}>
+                    {sub.label}
+                  </Link>
                 </li>
               ))}
             </ul>

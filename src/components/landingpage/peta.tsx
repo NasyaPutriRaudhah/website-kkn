@@ -9,7 +9,7 @@ const Page = () => {
         src="/landingpage/petakecamatan.svg"
         alt="Peta Kecamatan"
         fill
-        className="object-cover" 
+        className="object-cover"
         priority
       />
     </div>

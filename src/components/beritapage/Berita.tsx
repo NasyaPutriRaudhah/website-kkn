@@ -71,11 +71,10 @@ const Berita = () => {
               <button
                 key={idx}
                 onClick={() => setCurrentPage(page)}
-                className={`w-8 h-8 rounded-md font-semibold text-sm ${
-                  page === currentPage
+                className={`w-8 h-8 rounded-md font-semibold text-sm ${page === currentPage
                     ? "bg-green-600 text-white"
                     : "text-green-700 hover:bg-green-100"
-                }`}
+                  }`}
               >
                 {page}
               </button>

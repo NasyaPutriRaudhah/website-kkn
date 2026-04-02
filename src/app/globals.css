@@ -18,7 +18,7 @@
   --font-fustat: var(--font-fustat);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-montserrat: var(--font-montserrat); 
+  --font-montserrat: var(--font-montserrat);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,5 +32,12 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  /* Tambahan penting agar layar tidak bisa digeser ke samping */
 }
 
+/* Tambahan code dari notes Anda untuk elemen full satu layar tanpa gap */
+.full-width {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
